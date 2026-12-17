@@ -1,0 +1,14 @@
+id,naziv,tip,vjerovatnoca,uticaj
+REQ-01,Registracija novog klijenta,F,3,3
+REQ-02,Prijava i odjava klijenta,F,3,5
+REQ-03,Pregled racuna i tacnost salda,F,3,4
+REQ-04,Otvaranje novog racuna (Checking / Savings),F,3,4
+REQ-05,Transfer sredstava izmedju racuna klijenta,F,4,5
+REQ-06,Placanje racuna (Bill Pay),F,4,4
+REQ-07,Pretraga transakcija,F,3,3
+REQ-08,Zahtjev za kredit (odobrenje / odbijanje),F,3,4
+REQ-09,Azuriranje kontakt podataka,F,2,3
+REQ-10,Povrat podataka za prijavu,F,2,4
+REQ-11,Kontrola pristupa i zastita sesije,NF-sigurnost,3,5
+REQ-12,Vrijeme odziva kljucnih stranica do 3 s,NF-performanse,2,3
+REQ-13,Kompatibilnost sa Chrome i Firefox,NF-kompatibilnost,2,2

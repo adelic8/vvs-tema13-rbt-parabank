@@ -1,0 +1,23 @@
+name: RTM pokrivenost
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  rtm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Provjera dvosmjerne sljedivosti
+        run: python scripts/rtm_coverage.py
+      - name: Sacuvaj RTM kao artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtm
+          path: |
+            data/rtm.csv
+            data/rtm-povratna.csv
