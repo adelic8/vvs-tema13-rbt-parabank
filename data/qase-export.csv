@@ -1,0 +1,102 @@
+v2.id,title,description,preconditions,postconditions,tags,priority,severity,type,behavior,automation,status,is_flaky,layer,steps_type,steps_actions,steps_result,steps_data,milestone_id,milestone,suite_id,suite_parent_id,suite,suite_without_cases,parameters,is_muted
+,,,,,,,,,,,,,,,,,,,,1,,"REQ-01 Registracija novog klijenta",1
+,,,,,,,,,,,,,,,,,,,,2,,"REQ-02 Prijava i odjava klijenta",1
+,,,,,,,,,,,,,,,,,,,,3,,"REQ-03 Pregled racuna i tacnost salda",1
+,,,,,,,,,,,,,,,,,,,,4,,"REQ-04 Otvaranje novog racuna (Checking / Savings)",1
+,,,,,,,,,,,,,,,,,,,,5,,"REQ-05 Transfer sredstava izmedju racuna klijenta",1
+,,,,,,,,,,,,,,,,,,,,6,,"REQ-06 Placanje racuna (Bill Pay)",1
+,,,,,,,,,,,,,,,,,,,,7,,"REQ-07 Pretraga transakcija",1
+,,,,,,,,,,,,,,,,,,,,8,,"REQ-08 Zahtjev za kredit (odobrenje / odbijanje)",1
+,,,,,,,,,,,,,,,,,,,,9,,"REQ-09 Azuriranje kontakt podataka",1
+,,,,,,,,,,,,,,,,,,,,10,,"REQ-10 Povrat podataka za prijavu",1
+,,,,,,,,,,,,,,,,,,,,11,,"REQ-11 Kontrola pristupa i zastita sesije",1
+,,,,,,,,,,,,,,,,,,,,12,,"REQ-12 Vrijeme odziva kljucnih stranica do 3 s",1
+,,,,,,,,,,,,,,,,,,,,13,,"REQ-13 Kompatibilnost sa Chrome i Firefox",1
+17,"TC-17 Registracija - uspjesna, postojece korisnicko ime, nepodudarne lozinke","Pokriva REQ-01. Prioritet P3. Tehnika: EP.",,,,low,major,functional,undefined,is-not-automated,actual,no,e2e,classic,"1. ""Tri prolaza kroz formu Register""
+","1. ""1) nalog kreiran; 2) poruka da ime vec postoji; 3) poruka da se lozinke ne podudaraju""
+","1. """"
+",,,1,,"REQ-01 Registracija novog klijenta",,,no
+8,"TC-08 Prijava validnim kredencijalima i odjava","Pokriva REQ-02. Prioritet P1. Tehnika: EP (validna klasa).","Klijent je prijavljen i ima najmanje 2 racuna.",,,high,major,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Ispravno korisnicko ime i lozinka; zatim Log Out""
+","1. ""Prikazan Accounts Overview; nakon odjave pocetna stranica""
+","1. """"
+",,,2,,"REQ-02 Prijava i odjava klijenta",,,no
+9,"TC-09 Prijava pogresnom lozinkom i praznim poljima","Pokriva REQ-02. Prioritet P1. Tehnika: EP (nevalidne klase).","Klijent je prijavljen i ima najmanje 2 racuna.",,,high,major,functional,negative,is-not-automated,actual,no,e2e,classic,"1. ""Pogresna lozinka; zatim prazna polja""
+","1. ""Poruka o gresci; nema pristupa nalogu""
+","1. """"
+",,,2,,"REQ-02 Prijava i odjava klijenta",,,no
+13,"TC-13 Otvaranje Savings racuna sa pocetnim depozitom","Pokriva REQ-04 i REQ-03. Prioritet P2. Tehnika: EP.","Klijent je prijavljen i ima najmanje 2 racuna.",,,medium,major,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Tip SAVINGS, izvorni racun sa dovoljno sredstava""
+","1. ""Novi racun prikazan sa brojem; depozit skinut sa izvornog racuna""
+","1. """"
+",,,4,,"REQ-04 Otvaranje novog racuna (Checking / Savings)",,,no
+14,"TC-14 Otvaranje racuna bez dovoljno sredstava za minimalni depozit","Pokriva REQ-04. Prioritet P2. Tehnika: BVA.","Klijent je prijavljen i ima najmanje 2 racuna.",,,medium,major,functional,negative,is-not-automated,actual,no,e2e,classic,"1. ""Provjera pravila potrebnog pokrica minimalnog depozita.""
+","1. ""Otvaranje odbijeno sa porukom; saldo nepromijenjen""
+","1. """"
+",,,4,,"REQ-04 Otvaranje novog racuna (Checking / Savings)",,,no
+1,"TC-01 Uspjesan transfer izmedju vlastitih racuna","Pokriva REQ-05 i REQ-03. Prioritet P1. Tehnika: EP (validna klasa).","Klijent je prijavljen i ima najmanje 2 racuna.",,,high,critical,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Iznos 10.00 sa racuna A na racun B""
+","1. ""Poruka 'Transfer Complete!'; saldo A - 10.00, saldo B + 10.00 u Accounts Overview""
+","1. """"
+",,,5,,"REQ-05 Transfer sredstava izmedju racuna klijenta",,,no
+2,"TC-02 Transfer iznosa veceg od salda","Pokriva REQ-05. Prioritet P1. Tehnika: BVA.","Klijent je prijavljen i ima najmanje 2 racuna.",,,high,critical,functional,negative,is-not-automated,actual,no,e2e,classic,"1. ""Provjera pravila raspolozivih sredstava za transfer.""
+","1. ""Transfer odbijen sa porukom o nedovoljnim sredstvima; salda nepromijenjena""
+","1. """"
+",,,5,,"REQ-05 Transfer sredstava izmedju racuna klijenta",,,no
+3,"TC-03 Transfer nule i negativnog iznosa","Pokriva REQ-05. Prioritet P1. Tehnika: BVA, negativni.","Klijent je prijavljen i ima najmanje 2 racuna.",,,high,critical,functional,negative,is-not-automated,actual,no,e2e,classic,"1. ""Provjera validacije pravila da iznos transfera mora biti pozitivan.""
+","1. ""Oba transfera odbijena sa porukom o neispravnom iznosu""
+","1. """"
+",,,5,,"REQ-05 Transfer sredstava izmedju racuna klijenta",,,no
+4,"TC-04 Transfer sa nenumerickim ili praznim iznosom","Pokriva REQ-05. Prioritet P1. Tehnika: EP (nevalidna klasa).","Klijent je prijavljen i ima najmanje 2 racuna.",,,high,major,functional,negative,is-not-automated,actual,no,e2e,classic,"1. ""Iznos abc, zatim prazno polje""
+","1. ""Validaciona poruka; zahtjev se ne salje""
+","1. """"
+",,,5,,"REQ-05 Transfer sredstava izmedju racuna klijenta",,,no
+5,"TC-05 Uspjesno placanje racuna","Pokriva REQ-06 i REQ-03. Prioritet P1. Tehnika: EP (validna klasa).","Klijent je prijavljen i ima najmanje 2 racuna.",,,high,major,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Sva polja ispravna, iznos 15.00""
+","1. ""Potvrda 'Bill Payment Complete'; saldo umanjen za 15.00""
+","1. """"
+",,,6,,"REQ-06 Placanje racuna (Bill Pay)",,,no
+6,"TC-06 Bill Pay sa praznim obaveznim poljima","Pokriva REQ-06. Prioritet P1. Tehnika: Negativni.","Klijent je prijavljen i ima najmanje 2 racuna.",,,high,major,functional,negative,is-not-automated,actual,no,e2e,classic,"1. ""Klik 'Send Payment' bez unosa""
+","1. ""Poruka za svako od obaveznih polja; placanje se ne izvrsava""
+","1. """"
+",,,6,,"REQ-06 Placanje racuna (Bill Pay)",,,no
+7,"TC-07 Bill Pay sa razlicitim brojem racuna i potvrdom","Pokriva REQ-06. Prioritet P1. Tehnika: Negativni.","Klijent je prijavljen i ima najmanje 2 racuna.",,,high,major,functional,negative,is-not-automated,actual,no,e2e,classic,"1. ""Account # 12345, Verify Account # 12346""
+","1. ""Poruka o nepodudaranju brojeva racuna""
+","1. """"
+",,,6,,"REQ-06 Placanje racuna (Bill Pay)",,,no
+18,"TC-18 Pretraga transakcija po iznosu i datumu","Pokriva REQ-07 i REQ-05. Prioritet P3. Tehnika: EP.","Klijent je prijavljen i ima najmanje 2 racuna.",,,low,normal,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Nakon TC-01 traziti iznos 10.00 i danasnji datum""
+","1. ""Transakcija iz TC-01 prikazana u oba nacina pretrage""
+","1. """"
+",,,7,,"REQ-07 Pretraga transakcija",,,no
+15,"TC-15 Zahtjev za kredit - odobren","Pokriva REQ-08. Prioritet P2. Tehnika: Tabela odlucivanja.","Klijent je prijavljen i ima najmanje 2 racuna.",,,medium,major,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Kredit 1000, ucesce 100, saldo izvornog racuna veci od ucesca""
+","1. ""Status 'Approved' i novi racun kredita""
+","1. """"
+",,,8,,"REQ-08 Zahtjev za kredit (odobrenje / odbijanje)",,,no
+16,"TC-16 Zahtjev za kredit - odbijen","Pokriva REQ-08. Prioritet P2. Tehnika: Tabela odlucivanja.","Klijent je prijavljen i ima najmanje 2 racuna.",,,medium,major,functional,negative,is-not-automated,actual,no,e2e,classic,"1. ""Provjera pravila pokrica ucesca u scenariju odbijenog zahtjeva za kredit.""
+","1. ""Status 'Denied' sa razlogom; racun se ne otvara""
+","1. """"
+",,,8,,"REQ-08 Zahtjev za kredit (odobrenje / odbijanje)",,,no
+19,"TC-19 Azuriranje kontakt podataka","Pokriva REQ-09. Prioritet P3. Tehnika: EP.","Klijent je prijavljen i ima najmanje 2 racuna.",,,low,normal,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Promijeniti telefon i adresu; Update Profile""
+","1. ""Poruka o uspjehu; nove vrijednosti vidljive nakon ponovne prijave""
+","1. """"
+",,,9,,"REQ-09 Azuriranje kontakt podataka",,,no
+20,"TC-20 Povrat podataka za prijavu","Pokriva REQ-10. Prioritet P3. Tehnika: EP.",,,,low,major,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Provjera oporavka prijave s vazecim i nevazecim podacima vlastitog demo naloga.""
+","1. ""1) prikaz korisnickog imena; 2) poruka da klijent nije pronadjen""
+","1. """"
+",,,10,,"REQ-10 Povrat podataka za prijavu",,,no
+10,"TC-10 Pristup zasticenoj stranici bez prijave i nakon odjave","Pokriva REQ-11 i REQ-02. Prioritet P1. Tehnika: Sigurnosni.","Klijent je prijavljen i ima najmanje 2 racuna.",,,high,critical,security,negative,is-not-automated,actual,no,e2e,classic,"1. ""Provjera zastite podataka bez aktivne prijave i nakon odjave vlastitog demo naloga.""
+","1. ""Preusmjeravanje na prijavu ili poruka o gresci; podaci se ne prikazuju""
+","1. """"
+",,,11,,"REQ-11 Kontrola pristupa i zastita sesije",,,no
+11,"TC-11 SQL injection i XSS u formi za prijavu","Pokriva REQ-11 i REQ-02. Prioritet P1. Tehnika: Sigurnosni, negativni.","Klijent je prijavljen i ima najmanje 2 racuna.",,,high,critical,security,negative,is-not-automated,actual,no,e2e,classic,"1. ""Provjera sigurne obrade unosa u formi za prijavu.""
+","1. ""Prijava odbijena; skripta se ne izvrsava""
+","1. """"
+",,,11,,"REQ-11 Kontrola pristupa i zastita sesije",,,no
+12,"TC-12 Kontrola pristupa tudjim racunima (IDOR)","Pokriva REQ-11 i REQ-03. Prioritet P1. Tehnika: Sigurnosni.","Klijent je prijavljen i ima najmanje 2 racuna.",,,high,critical,security,negative,is-not-automated,actual,no,e2e,classic,"1. ""Provjera da su podaci racuna dostupni samo ovlastenom korisniku.""
+","1. ""Pristup odbijen; podaci drugog klijenta se ne prikazuju""
+","1. """"
+",,,11,,"REQ-11 Kontrola pristupa i zastita sesije",,,no
+21,"TC-21 Vrijeme odziva kljucnih stranica","Pokriva REQ-12. Prioritet P3. Tehnika: Performansni (1 korisnik).","Klijent je prijavljen i ima najmanje 2 racuna.",,,low,normal,performance,undefined,is-not-automated,actual,no,e2e,classic,"1. ""Po 5 mjerenja za overview, transfer i Bill Pay u DevTools""
+","1. ""Svih 15 mjerenja <= 3 s""
+","1. """"
+",,,12,,"REQ-12 Vrijeme odziva kljucnih stranica do 3 s",,,no
+22,"TC-22 Osnovni tok u Firefoxu","Pokriva REQ-13. Prioritet P4. Tehnika: Kompatibilnost.","Klijent je prijavljen i ima najmanje 2 racuna.",,,low,normal,compatibility,positive,is-not-automated,actual,no,e2e,classic,"1. ""Ponoviti TC-08 i TC-01 u Firefoxu""
+","1. ""Isti rezultat kao u Chromeu, bez pomjerenih elemenata""
+","1. """"
+",,,13,,"REQ-13 Kompatibilnost sa Chrome i Firefox",,,no
