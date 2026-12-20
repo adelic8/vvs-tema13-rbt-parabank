@@ -1,8 +1,7 @@
 # AI prompt za Test Plan
 
-Alat: [ChatGPT / Claude / Gemini + verzija]  
-Datum: [__. 12. 2026.]  
-Uslovi: novi razgovor, bez historije i bez prilozenih fajlova.
+Alat: [ChatGPT / verzija GPT-6.2 Sol]  
+Datum: [20. 12. 2026.]  
 
 ```
 Ti si iskusni test menadzer. Napisi kompletan Test Plan prema standardu
@@ -35,4 +34,4 @@ za svaki zahtjev, mjerljive ulazne i izlazne kriterije, testno okruzenje,
 raspored aktivnosti i uloge u timu.
 ```
 
-Cijeli odgovor kopirati bez izmjena u `ai-test-plan.md`.
+
